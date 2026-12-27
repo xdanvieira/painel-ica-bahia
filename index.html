@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel ICA Bahia: alertas de desmatamento e priorização</title>
+<style>
+:root{color-scheme:light;--tinta:#1c2a30;--suave:#566870;--linha:#d5dee1;--fundo:#f4f7f7;--papel:#fff;--azul:#123c4a;--aviso:#7a1f1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.45 "Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--azul);color:#fff;padding:22px 0 18px}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;font-weight:650;text-wrap:balance}
+header p{margin:0;color:#cfe0e5}
+h2{font-size:16px;margin:0 0 2px;color:var(--azul)}
+.nota{color:var(--suave);font-size:13px;margin:0 0 12px}
+.filtros{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linha)}
+.filtros .w{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding-top:12px;padding-bottom:12px}
+label{font-size:12.5px;color:var(--suave);display:grid;gap:3px}
+input,select,button{font:inherit;color:var(--tinta);height:38px;border:1px solid #aebdc3;border-radius:5px;background:#fff;padding:0 10px}
+input{width:250px}
+button{cursor:pointer}button:hover{background:#edf3f4}
+:focus-visible{outline:3px solid #2f8fae;outline-offset:1px}
+#escopo{margin-left:auto;font-weight:650;color:var(--azul);align-self:center;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);background:var(--papel);border:1px solid var(--linha);border-radius:6px;margin:20px 0}
+.kpis div{padding:14px 16px;border-left:1px solid var(--linha)}.kpis div:first-child{border:0}
+.kpis b{display:block;font-size:28px;line-height:1.15;font-weight:650;color:var(--azul)}
+.kpis span{font-size:13.5px}.kpis small{display:block;color:var(--suave);font-size:12.5px}
+section{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:16px 18px;min-width:0}
+.dupla{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+#mapa svg{display:block;width:100%;height:auto;max-height:600px}
+#mapa path{stroke:#fff;stroke-width:.7;cursor:pointer}#mapa path.vazio{cursor:default;stroke:#c3cfd3;stroke-width:.4}
+#mapa path:hover:not(.vazio){stroke:#1c2a30;stroke-width:1.6}
+#mapa path.sel{stroke:#d3541b;stroke-width:3}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--suave);margin-top:10px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:5px;vertical-align:-2px;border:1px solid #0002}
+.hach{background:repeating-linear-gradient(45deg,#d9dfe1 0 3px,#a9b5ba 3px 4.5px)!important}
+.barra{display:grid;grid-template-columns:minmax(96px,36%) 1fr 92px;gap:10px;align-items:center;font-size:13.5px;min-height:28px}
+.barra .n{text-align:right;font-variant-numeric:tabular-nums}.barra .n small{color:var(--suave)}
+.tr{position:relative;height:16px;background:#eef2f3;border-radius:0 4px 4px 0}
+.tr i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:1px}
+.tr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tinta)}
+button.barra{width:100%;border:0;background:none;height:auto;padding:2px 4px;text-align:left;border-radius:4px}
+button.barra:hover{background:#edf3f4}button.barra.sel{background:#fbe9e0}
+.pilha{display:flex;gap:2px;height:24px;margin:4px 0 5px}.pilha i{display:block;border-radius:2px;min-width:2px}
+.grupo{margin-bottom:14px}.grupo strong{font-size:13.5px}
+.anos{display:flex;gap:8px;align-items:flex-end;border-bottom:1px solid #9fb0b6;margin-bottom:22px}.anos div{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}.anos b{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.anos i{display:block;width:100%;max-width:46px;background:#2b7488;border-radius:3px 3px 0 0}.anos span{position:absolute;top:100%;font-size:12px;color:var(--suave);padding-top:3px}
+.exp{display:inline-block;font-size:11.5px;font-weight:650;color:#4d2a86;border:1px solid #b9a3d8;border-radius:4px;padding:0 6px;margin-left:6px}
+.oculto{padding:14px;background:var(--fundo);border-radius:5px;color:var(--suave)}
+.rol{overflow:auto;max-height:440px;border:1px solid var(--linha);border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:#e6eef0;text-align:right;padding:0}th button{border:0;background:none;width:100%;height:auto;min-height:38px;text-align:right;font-weight:650;font-size:13px;padding:6px 10px}
+td{padding:6px 10px;border-top:1px solid var(--linha);text-align:right;white-space:nowrap}
+th:first-child,th:first-child button,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:#edf3f4}tr.sel{background:#fbe9e0}
+.topo{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.aviso{border-left:0;color:var(--aviso);font-weight:600;margin:0 0 8px}
+footer{margin:20px 0 40px;font-size:13.5px;color:var(--suave)}footer p{margin:0 0 8px;max-width:95ch}
+#dica{position:fixed;z-index:9;pointer-events:none;background:var(--tinta);color:#fff;border-radius:5px;padding:8px 11px;font-size:13px;max-width:270px;display:none}
+#dica b{display:block}
+@media(max-width:960px){.dupla,.tres{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.kpis div{border-left:0;border-top:1px solid var(--linha)}.kpis div:first-child{grid-column:1/-1}#escopo{margin-left:0;width:100%}}
+@media(max-width:560px){.w{padding:0 14px}label,input,select{width:100%}.filtros{position:static}h1{font-size:22px}.barra{grid-template-columns:38% 1fr 78px;gap:7px}}
+@media print{.filtros,.rol,#csv{display:none}section{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Alertas de desmatamento e priorização de imóveis rurais na Bahia</h1><p id="sub"></p></div></header>
+<div class="filtros"><div class="w">
+<label>Município<input id="mun" list="lista" placeholder="Digite para buscar" autocomplete="off"></label><datalist id="lista"></datalist>
+<label>Indicador do mapa<select id="ind"></select></label>
+<button id="limpar" type="button">Ver toda a Bahia</button><div id="escopo" aria-live="polite"></div></div></div>
+<main class="w">
+<div class="kpis" id="kpis"></div>
+<div class="dupla">
+<section><h2 id="tmapa"></h2><p class="nota">Clique em um município para filtrar o painel.</p><div id="mapa"></div><div class="leg" id="leg"></div></section>
+<section><h2>Vinte maiores municípios</h2><p class="nota" id="nrank"></p><div id="rank"></div></section></div>
+<section style="margin-bottom:16px" id="tempo"></section><div id="detalhe"></div>
+<section style="margin-bottom:16px"><div class="topo"><div><h2>Todos os municípios com alerta</h2><p class="nota">Clique no título da coluna para ordenar. “Oculto” indica município com menos de <span id="min"></span> imóveis.</p></div><button id="csv" type="button">Baixar tabela (CSV)</button></div><div class="rol" tabindex="0"><table><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div></section>
+<section><h2>Histórico de atualizações</h2><div id="hist"></div></section>
+<footer>
+<p class="aviso">O ICA é um instrumento de priorização da análise técnica e não comprova infração ambiental. A ausência de correspondência espacial com ASV não significa supressão ilegal.</p>
+<p>Áreas somadas por imóvel (CAR). Sobreposições entre cadastros podem contar a mesma área mais de uma vez, portanto as somas não equivalem à área desmatada no território. Os números descrevem apenas imóveis com alerta, não todos os imóveis rurais do Estado.</p>
+<p>O município vem do código IBGE contido no CAR. “Sem informação” indica dado ausente e é diferente de zero. Este painel não divulga código CAR, limite ou posição individual de imóveis.</p>
+<p>Fonte: base priorizacao_fiscalizacao_bahia, a partir de alertas, CAR, APP, Reserva Legal e ASV. Divisas municipais simplificadas (SEI 2026). Elaboração: Danilo Vieira. Proposta técnica para avaliação; não é publicação oficial de órgão público.</p>
+</footer></main>
+<div id="dica" role="status"></div>
+<script src="dados/painel.js"></script><script src="dados/mapa.js"></script>
+<script>
+'use strict';
+const P=window.PAINEL,E=P.estado,M=P.municipios,$=i=>document.getElementById(i);
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(a,b)=>b?100*a/b:0, pc=v=>(v>0&&v<.1?'< 0,1':nf(v,v>0&&v<10?1:0))+'%', soma=a=>a.reduce((x,y)=>x+y,0);
+const ha=v=>(v>0&&v<.1?'< 0,1':nf(v,v<100?1:0))+' ha';
+/* dois últimos anos civis completos; o último ano da base é parcial se terminar antes de dezembro */
+const parcial=P.ultima.slice(5,7)!=='12',fim=P.anos.length-(parcial?1:0),UA=[fim-2,fim-1];
+const porCod=Object.fromEntries(M.map(m=>[m.cod,m]));
+const RAMPA=['#d6e8ec','#9fc9d3','#5fa3b3','#2b7488','#0f4152'];
+const CL=['Muito Alta','Alta','Média','Baixa'],CC=['#8b0000','#f08a24','#f5d327','#2e9e4f'];
+const IND={
+ top:{n:'Imóveis prioritários (Top 10%)',f:m=>m.top,t:v=>nf(v),l:[0,5,15,50],r:['Nenhum','1 a 5','6 a 15','16 a 50','Mais de 50']},
+ n:{n:'Imóveis com alerta',f:m=>m.n,t:v=>nf(v),l:[25,75,150,400],r:['Até 25','26 a 75','76 a 150','151 a 400','Mais de 400'],livre:1},
+ area:{n:'Área alertada (ha)',f:m=>m.area,t:ha,l:[100,500,2000,10000],r:['Até 100','100 a 500','500 a 2.000','2.000 a 10.000','Mais de 10.000'],livre:1},
+ rec:{n:'Área alertada nos dois últimos anos completos (%)',f:m=>pct(soma(UA.map(i=>m.anos[1][i])),soma(m.anos[1])),t:pc,l:[5,15,30,50],r:['Até 5%','5% a 15%','15% a 30%','30% a 50%','Mais de 50%']},
+ asv:{n:'Área com correspondência ASV (%)',f:m=>pct(m.asv[0],m.area),t:pc,l:[0,10,30,60],r:['0%','Até 10%','10% a 30%','30% a 60%','Mais de 60%']},
+ rev:{n:'Imóveis que requerem revisão espacial (%)',f:m=>pct(m.sit[1]+m.sit[2],m.n),t:pc,l:[0,5,10,20],r:['0%','Até 5%','5% a 10%','10% a 20%','Mais de 20%']}};
+let sel=null,ind='top',ord={c:3,d:-1};
+const val=m=>!m||(m.oculto&&!IND[ind].livre)?null:IND[ind].f(m);
+const faixa=v=>{const i=IND[ind].l.findIndex(x=>v<=x);return i<0?4:i};
+const el=(t,a={},h)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e};
+
+$('sub').textContent=`Índice de Criticidade Ambiental (ICA 2.0). Alertas detectados de ${P.anos[0]} a ${P.ultima.slice(5,7)}/${P.ultima.slice(0,4)}. Base ${P.versao}, processada em ${P.data}.`;
+$('min').textContent=P.minimo;
+for(const k in IND)$('ind').append(el('option',{value:k},IND[k].n));
+for(const m of M)$('lista').append(el('option',{value:m.nome}));
+
+/* Mapa */
+const NS='http://www.w3.org/2000/svg',K=Math.cos(13*Math.PI/180);
+let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+for(const f of MAPA)for(const p of f.a)for(const r of p)for(const[a,b]of r){x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
+const S=700/((x1-x0)*K),svg=document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox',`-3 -3 706 ${((y1-y0)*S+6).toFixed(0)}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Mapa dos municípios da Bahia. Os valores também estão na tabela.');
+svg.innerHTML='<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d9dfe1"/><line x1="0" y1="0" x2="0" y2="6" stroke="#a9b5ba" stroke-width="2.4"/></pattern></defs>';
+const areas=MAPA.map(f=>{const p=document.createElementNS(NS,'path');
+ p.setAttribute('d',f.a.map(q=>q.map(r=>'M'+r.map(([a,b])=>((a-x0)*K*S).toFixed(1)+' '+((y1-b)*S).toFixed(1)).join('L')+'Z').join('')).join(''));
+ p.setAttribute('fill-rule','evenodd');const m=porCod[f.c];if(!m)p.classList.add('vazio');
+ p.onclick=()=>m&&escolher(sel===m?null:m);
+ p.onmousemove=e=>dica(e,m?`<b>${m.nome}</b>${IND[ind].n}: ${val(m)==null?'oculto':IND[ind].t(val(m))}<br>${nf(m.n)} imóve${m.n>1?'is':'l'} com alerta`:'Sem imóvel com alerta na base ou sem identificação');
+ p.onmouseleave=()=>$('dica').style.display='none';svg.append(p);return{p,m}});
+$('mapa').append(svg);
+function dica(e,h){const d=$('dica');d.innerHTML=h;d.style.display='block';d.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-d.offsetWidth-8))+'px';d.style.top=Math.min(e.clientY+14,innerHeight-d.offsetHeight-8)+'px'}
+
+function pintar(){const I=IND[ind];$('tmapa').textContent=I.n+' por município';
+ for(const{p,m}of areas){const v=val(m);p.setAttribute('fill',!m?'#f7f9f9':v==null?'url(#h)':RAMPA[faixa(v)]);p.classList.toggle('sel',!!sel&&m===sel);if(sel&&m===sel)svg.append(p)}
+ $('leg').innerHTML=I.r.map((r,i)=>`<span><i style="background:${RAMPA[i]}"></i>${r}</span>`).join('')+(I.livre?'':`<span><i class="hach"></i>Oculto (menos de ${P.minimo} imóveis)</span>`)+'<span><i style="background:#f7f9f9;border-color:#a9b5ba"></i>Sem alerta ou não identificado</span>';
+ const t=M.filter(m=>val(m)>0).sort((a,b)=>val(b)-val(a)||b.area-a.area).slice(0,20),mx=val(t[0])||1;
+ $('nrank').textContent=I.n+(I.livre?'.':`. Só municípios com ${P.minimo} ou mais imóveis.`);
+ $('rank').replaceChildren(...t.map(m=>{const b=el('button',{class:'barra'+(m===sel?' sel':''),type:'button'},`<span>${m.nome}</span><span class="tr"><i style="width:${100*val(m)/mx}%;background:#2b7488"></i></span><span class="n">${I.t(val(m))}</span>`);b.onclick=()=>escolher(sel===m?null:m);return b}))}
+
+/* Indicadores do recorte */
+const barras=(rot,v,cor,ref)=>{const n=soma(v),N=soma(ref);return rot.map((r,i)=>`<div class="barra"><span>${r}</span><span class="tr"><i class="${cor[i]==='h'?'hach':''}" style="width:${pct(v[i],n)}%;background:${cor[i]==='h'?'none':cor[i]}"></i>${sel?`<u style="left:${pct(ref[i],N)}%" title="Bahia: ${pc(pct(ref[i],N))}"></u>`:''}</span><span class="n">${nf(v[i])} <small>${pc(pct(v[i],n))}</small></span></div>`).join('')};
+const pilha=(t,v,cor,rot,f)=>{const n=soma(v);return`<div class="grupo"><strong>${t}</strong>${n?`<div class="pilha">${v.map((x,i)=>x?`<i class="${cor[i]==='h'?'hach':''}" style="flex:${x};background:${cor[i]}" title="${rot[i]}: ${f(x)}"></i>`:'').join('')}</div><div class="leg" style="margin-top:0">${v.map((x,i)=>`<span><i class="${cor[i]==='h'?'hach':''}" style="background:${cor[i]}"></i>${rot[i]}: ${f(x)} (${pc(pct(x,n))})</span>`).join('')}</div>`:'<div class="nota">Nenhum imóvel prioritário neste município.</div>'}</div>`};
+function tempo(){const m=sel||E;if(m.oculto){$('tempo').innerHTML=`<h2>Alertas por ano</h2><div class="oculto">Oculto: menos de ${P.minimo} imóveis.</div>`;return}
+ const g=(t,v,f)=>{const mx=Math.max(...v,1e-9);return`<div><p class="nota" style="margin:0 0 4px">${t}</p><div class="anos">${v.map((x,i)=>`<div><b>${f(x)}</b><i style="height:${Math.max(x?2:0,120*x/mx)}px;${parcial&&i===v.length-1?'background:repeating-linear-gradient(45deg,#2b7488 0 4px,#8fb9c5 4px 7px)':''}"></i><span>${P.anos[i]}${parcial&&i===v.length-1?'*':''}</span></div>`).join('')}</div></div>`};
+ $('tempo').innerHTML=`<h2>Alertas por ano de detecção</h2><p class="nota">${parcial?`* ${P.anos.at(-1)} vai até ${P.ultima.slice(5,7)}/${P.ultima.slice(0,4)}. `:''}Mudanças entre anos também refletem alterações nas fontes de detecção, não só no desmatamento.</p><div class="dupla" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:0">${g('Registros (imóvel × alerta)',m.anos[0],x=>nf(x))}${g('Área alertada (ha)',m.anos[1],x=>nf(x))}</div>`}
+function detalhe(){tempo();const m=sel||E,oc=m.oculto,rev=oc?0:m.sit[1]+m.sit[2];
+ const k=(v,t,s)=>`<div><b>${v}</b><span>${t}</span><small>${s}</small></div>`,o='Oculto';
+ $('kpis').innerHTML=k(nf(m.n),m.n===1?'imóvel com alerta':'imóveis com alerta',sel?pc(pct(m.n,E.n))+' do total da Bahia':nf(E.alertas)+' alertas distintos')
+ +k(ha(m.area),'área alertada',sel?pc(pct(m.area,E.area))+' do total da Bahia':'soma por imóvel')
+ +k(oc?o:nf(m.top),'imóveis prioritários',oc?'':'Top 10% estadual pelo ICA 2.0')
+ +k(oc?o:pc(pct(m.asv[0],m.area)),'da área com correspondência ASV',oc?'':'não confirma vigência nem regularidade')
+ +k(oc?o:nf(rev),'requerem revisão espacial',oc?'':sel?pc(pct(rev,m.n))+' dos imóveis':nf(E.top_rev)+' deles são prioritários');
+ $('escopo').textContent=sel?sel.nome:'Bahia';
+ if(oc){$('detalhe').innerHTML=`<section style="margin-bottom:16px"><div class="oculto">${m.nome} tem menos de ${P.minimo} imóveis com alerta. Os demais indicadores ficam ocultos para não identificar imóveis.</div></section>`;return}
+ const nt=sel?' O traço escuro marca a proporção da Bahia.':'';
+ $('detalhe').innerHTML=`<div class="tres">
+<section><h2>Criticidade (ICA 2.0)</h2><p class="nota">Classes relativas, por percentis da base estadual.${nt}</p>${barras(CL,m.classes,CC,E.classes)}</section>
+<section><h2>Pressão ambiental</h2><p class="nota">Parte do imóvel coberta por alertas.${nt}</p>${barras(['Mais de 50%','25% a 50%','10% a 25%','1% a 10%','Até 1%','Indisponível'],[4,3,2,1,0,5].map(i=>m.pressao[i]),['#6d0f1f','#c9372c','#ee7f4b','#fbb979','#f3d3a2','h'],[4,3,2,1,0,5].map(i=>E.pressao[i]))}</section>
+<section><h2>Consistência espacial</h2><p class="nota">Compatibilidade entre alerta e limite do imóvel.${nt}</p>${barras(['Consistente','Incompatível','Sem limite'],m.sit,['#5b9aa0','#d81b8c','#5d4037'],E.sit)}<p class="nota" style="margin-top:12px">Imóveis incompatíveis ou sem limite exigem confirmação cadastral antes de qualquer encaminhamento.</p></section></div>
+<div class="tres">
+<section><h2>Correspondência com ASV</h2><p class="nota">Área alertada (ha) sobre autorizações de supressão. O ICA não considera ASV.</p>${pilha('Todos os imóveis',m.asv,['#6a4fb3','#c9bda3'],['Com','Sem'],ha)}${pilha('Imóveis prioritários',m.asv_top,['#6a4fb3','#c9bda3'],['Com','Sem'],ha)}</section>
+<section><h2>Alertas em APP e Reserva Legal</h2><p class="nota">Imóveis com interseção nas áreas declaradas no CAR.</p>${pilha('APP',m.app,['#0277bd','#b9d3e2','h'],['Com interseção','Zero','Sem informação'],x=>nf(x))}${pilha('Reserva Legal',m.rl,['#2e7d32','#c1dcc3','h'],['Com interseção','Zero','Sem informação'],x=>nf(x))}</section>
+<section><h2>ICA 2.0 × ICA 3.0<span class="exp">Experimental</span></h2><p class="nota">Top 10% (${nf(E.trans[0]+E.trans[1])}) entre os ${nf(E.sit[0])} imóveis consistentes da Bahia. Difere do Top 10% operacional.${nt}</p>${barras(['Permaneceu','Entrou','Saiu','Fora nos dois','Não calculado'],m.trans,['#8b0000','#1565c0','#ef8a17','#aab4b8','h'],E.trans)}</section></div>`}
+
+/* Tabela */
+const COL=[['Município',m=>m.nome,v=>v],['Imóveis',m=>m.n,v=>nf(v)],['Área alertada (ha)',m=>m.area,v=>v>0?nf(v,1):'< 0,1'],['Prioritários',m=>m.oculto?null:m.top,v=>nf(v)],['Alta e Muito Alta',m=>m.oculto?null:m.classes[0]+m.classes[1],v=>nf(v)],['Área com ASV',m=>m.oculto?null:pct(m.asv[0],m.area),pc],['Com alerta em RL',m=>m.oculto?null:m.rl[0],v=>nf(v)],['Com alerta em APP',m=>m.oculto?null:m.app[0],v=>nf(v)],['Requerem revisão',m=>m.oculto?null:m.sit[1]+m.sit[2],v=>nf(v)]];
+const ordenados=()=>{const f=COL[ord.c][1];return[...M].sort((a,b)=>{const x=f(a),y=f(b);if(x==null||y==null)return(x==null)-(y==null)||a.nome.localeCompare(b.nome,'pt-BR');return(typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*ord.d||b.area-a.area})};
+function tabela(){$('cab').replaceChildren(...COL.map((c,i)=>{const t=el('th',{scope:'col','aria-sort':ord.c===i?(ord.d>0?'ascending':'descending'):'none'}),b=el('button',{type:'button'},c[0]+(ord.c===i?(ord.d>0?' ▲':' ▼'):''));b.onclick=()=>{ord={c:i,d:ord.c===i?-ord.d:i?-1:1};tabela()};t.append(b);return t}));
+ $('corpo').replaceChildren(...ordenados().map(m=>{const r=el('tr',m===sel?{class:'sel'}:{},COL.map(c=>{const v=c[1](m);return`<td>${v==null?'<span style="color:#6d7d84">Oculto</span>':c[2](v)}</td>`}).join(''));r.onclick=()=>{escolher(m);scrollTo({top:0,behavior:'smooth'})};return r}))}
+$('csv').onclick=()=>{const l=[COL.map(c=>c[0]+(c[0]==='Área com ASV'?' (%)':'')),...ordenados().map(m=>COL.map(c=>{const v=c[1](m);return v==null?'oculto':typeof v==='number'?String(Math.round(v*10)/10).replace('.',','):v}))];
+ const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+l.map(x=>x.join(';')).join('\r\n')],{type:'text/csv'})),download:`ica_bahia_municipios_${P.versao}.csv`});a.click()};
+const H=P.historico;
+$('hist').innerHTML=(H.length<2?'<p class="nota">Primeira carga. A comparação aparece aqui a partir da próxima atualização.</p>':'')+`<table><thead><tr>${['Versão','Data','Imóveis','Prioritários','Área alertada (ha)','Área com ASV (ha)','Requerem revisão','Observação'].map(x=>`<th scope="col" style="padding:8px 10px;font-size:13px">${x}</th>`).join('')}</tr></thead><tbody>${[...H].reverse().map(h=>`<tr style="cursor:default"><td>${h.versao}</td><td>${h.data}</td><td>${nf(h.n)}</td><td>${nf(h.top)}</td><td>${nf(h.area)}</td><td>${nf(h.asv)}</td><td>${nf(h.revisao)}</td><td style="white-space:normal;text-align:left">${h.obs||''}</td></tr>`).join('')}</tbody></table>`;
+$('hist').style.overflowX='auto';
+
+function escolher(m){sel=m;$('mun').value=m?m.nome:'';history.replaceState(null,'',m?'#'+m.cod:location.pathname+location.search);pintar();detalhe();tabela()}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+$('mun').onchange=e=>{const t=norm(e.target.value);if(!t)return escolher(null);const a=M.find(m=>norm(m.nome)===t)||M.find(m=>norm(m.nome).startsWith(t));a?escolher(a):(e.target.value=sel?sel.nome:'')};
+$('ind').onchange=e=>{ind=e.target.value;pintar()};$('limpar').onclick=()=>escolher(null);
+escolher(porCod[location.hash.slice(1)]||null);
+</script>
+<noscript><p style="padding:24px">Ative o JavaScript do navegador para ver o painel.</p></noscript>
+</body></html>
