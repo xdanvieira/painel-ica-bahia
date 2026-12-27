@@ -11,3 +11,9 @@ Somente resumos por município. Não há código CAR, limite de imóvel nem posi
 https://xdanvieira.github.io/painel-ica-bahia
 
 
+## Direitos de uso
+
+© 2026 Danilo Vieira. Todos os direitos reservados.
+Consulta permitida. Cópia, modificação ou redistribuição do código e do
+painel somente com autorização do autor. Os dados de terceiros seguem as
+licenças de suas fontes.
