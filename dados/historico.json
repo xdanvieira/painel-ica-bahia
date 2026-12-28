@@ -27,5 +27,15 @@
   "revisao": 2083,
   "asv": 575149.1,
   "obs": "Limites do SICAR de 17/12/2026 e tolerância para pequenos desalinhamentos de borda reduziram a fila de revisão. O ranking não mudou."
+ },
+ {
+  "versao": "v18",
+  "data": "28/12/2026",
+  "n": 50186,
+  "top": 5019,
+  "area": 1088492.6,
+  "revisao": 2083,
+  "asv": 575149.1,
+  "obs": "Bioma, áreas protegidas, territórios quilombolas e Lei da Mata Atlântica calculados no processamento. ICA, classes e imóveis prioritários não mudaram."
  }
 ]
